@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/static-build"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/dist/$1"
+    }
+  ],
+  "env": {
+    "MONGODB_URI": "mongodb+srv://spotify:12345@cluster0.d3spciu.mongodb.net/",
+    "JWT_SECRET": "jhfjklejifwetw4hgjhj",
+    "Cloud_Name": "dnhtytcw0",
+    "Cloud_Api": "135236178162691",
+    "Cloud_Secret": "BQoV2CIBFEfJ7YmYn9urwI_sp7M"
+  }
+}
