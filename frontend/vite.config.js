@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -14,35 +13,17 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    assetsDir: 'assets',
     rollupOptions: {
       external: [
-        'express',
-        'mongoose',
-        'mongodb',
-        'bcrypt',
-        'jsonwebtoken',
-        'cloudinary',
-        'multer',
-        'cookie-parser',
-        'dotenv',
-        'path',
-        'fs',
-        'os',
-        'crypto'
+        'express', 'mongoose', 'mongodb', 'bcrypt', 'jsonwebtoken', 
+        'cloudinary', 'multer', 'cookie-parser', 'dotenv', 'path',
+        'fs', 'os', 'crypto', 'http', 'https', 'url', 'util',
+        'stream', 'zlib', 'buffer', 'events', 'assert', 'querystring'
       ],
     },
   },
   define: {
-    'process.env': {},
+    'process.env': '{}',
     'global': 'globalThis',
   },
-  resolve: {
-    alias: {
-      'node:fs': 'fs',
-      'node:path': 'path',
-      'node:os': 'os',
-      'node:crypto': 'crypto'
-    }
-  }
 })
