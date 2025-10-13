@@ -8,14 +8,41 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
+        changeOrigin: true,
       },
     },
   },
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    rollupOptions: {
+      external: [
+        'express',
+        'mongoose',
+        'mongodb',
+        'bcrypt',
+        'jsonwebtoken',
+        'cloudinary',
+        'multer',
+        'cookie-parser',
+        'dotenv',
+        'path',
+        'fs',
+        'os',
+        'crypto'
+      ],
+    },
   },
   define: {
-    'process.env': {}
+    'process.env': {},
+    'global': 'globalThis',
+  },
+  resolve: {
+    alias: {
+      'node:fs': 'fs',
+      'node:path': 'path',
+      'node:os': 'os',
+      'node:crypto': 'crypto'
+    }
   }
 })

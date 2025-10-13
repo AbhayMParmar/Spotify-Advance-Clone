@@ -7,7 +7,10 @@
     },
     {
       "src": "frontend/package.json",
-      "use": "@vercel/static-build"
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
     }
   ],
   "routes": [
@@ -20,11 +23,7 @@
       "dest": "frontend/dist/$1"
     }
   ],
-  "env": {
-    "MONGODB_URI": "mongodb+srv://spotify:12345@cluster0.d3spciu.mongodb.net/",
-    "JWT_SECRET": "jhfjklejifwetw4hgjhj",
-    "Cloud_Name": "dnhtytcw0",
-    "Cloud_Api": "135236178162691",
-    "Cloud_Secret": "BQoV2CIBFEfJ7YmYn9urwI_sp7M"
-  }
+  "installCommand": "npm run install-deps",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist"
 }
