@@ -13,8 +13,6 @@
    
    🔍 Search Functionality to find your favorite songs
    
-   ❤️ Favorite Songs - Like and save your preferred tracks
-   
    📂 Playlist Management - Create, edit, and delete playlists
    
    🎨 Modern UI - Spotify-like dark theme with smooth animations
@@ -24,7 +22,7 @@
    
   ⚡ Fast Development with Vite
   
-  🚀 Optimized Performance with React 19
+  🚀 Optimized Performance with React.js
   
   📊 Real-time Updates with React state management
   
