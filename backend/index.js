@@ -1,48 +1,59 @@
-import express from "express";
-import dotenv from "dotenv";
-import connectDb from "./database/db.js";
-import cookieParser from "cookie-parser";
-import cloudinary from "cloudinary";
-import path from "path";
+import express from 'express';
+import path from 'path';
 import { fileURLToPath } from 'url';
+import cors from 'cors';
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import session from 'express-session';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
-cloudinary.v2.config({
-  cloud_name: process.env.Cloud_Name,
-  api_key: process.env.Cloud_Api,
-  api_secret: process.env.Cloud_Secret,
-});
-
-const app = express();
-
-// using middlewares
-app.use(express.json());
-app.use(cookieParser());
-
-const port = process.env.PORT || 5000;
-
-//importing routes
-import userRoutes from "./routes/userRoutes.js";
-import songRoutes from "./routes/songRoutes.js";
-
-//using routes
-app.use("/api/user", userRoutes);
-app.use("/api/song", songRoutes);
-
-// For ES modules, we need to define __dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Serve static files from frontend dist directory
-app.use(express.static(path.join(__dirname, "../frontend/dist")));
+const app = express();
+const PORT = process.env.PORT || 5000;
 
-// Handle client-side routing - return index.html for all unknown routes
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+// Middleware
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? false 
+    : ['http://localhost:5173', 'http://localhost:3000'],
+  credentials: true
+}));
+app.use(express.json());
+app.use(cookieParser());
+app.use(express.urlencoded({ extended: true }));
+
+// Session middleware
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'your-secret-key',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+}));
+
+// Serve static files from React build in production
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../frontend/dist')));
+  
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+  });
+}
+
+// API Routes (Add your existing routes here)
+app.get('/api/health', (req, res) => {
+  res.json({ message: 'Server is running!', status: 'OK' });
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-  connectDb();
+// MongoDB connection
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/expenses-tracker')
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
